@@ -196,7 +196,6 @@ num = [1,2,3,4,5]
 result = containsDuplicate(num)
 print(result)
 print("*"*40)
-from pydantic import BaseModel
 
 def containsduplicate(num : list[int/str/bool/float]) -> bool:
        return len(num) != len(set(num))
@@ -810,4 +809,220 @@ print(a.difference(b))
 print(a-b)
 print(a.symmetric_difference(b))
 print(a^b)
+print('*'*30)
 
+import pydantic
+print(pydantic.__version__)
+from pydantic import BaseModel
+from functools import reduce
+employees = [
+    {"name": "Shradha", "salary": 35000},
+    {"name": "Kapil", "salary": 45000},
+    {"name": "Siya", "salary": 5000},
+    {"name": "Jiya", "salary": 40000}
+]
+largest = 0
+name = ""
+for i in employees:
+    for key,value in i.items():
+        if key == 'salary' and value > largest:
+            largest = value
+            name = i['name']
+           
+print("name:", name , "salary:",largest)
+
+result = reduce(lambda x , y : x if x['salary']> y['salary'] else y,employees)
+print("name:",result['name'],'salary:',result['salary'])
+
+numbers = [12, 5, 18, 7, 24, 9, 30, 15]
+
+result = map(lambda x: x**2 , filter(lambda x: x%2 == 0 ,numbers))
+print(list(result))
+
+numbers = [10, 15, 20, 25, 30, 35, 40, 45]
+
+# 1. filter() se 20 se greater numbers select karo.
+# 2. Filter ka result list mein store karo.
+# 3. map() se selected numbers ko 3 se multiply karo.
+# 4. Final result bhi list mein store karo
+result = list(map(lambda x: x*3,filter(lambda x : x> 20 , numbers)))
+print(result)
+result1 = list (filter(lambda x : x > 20,numbers))
+result2 = list(map(lambda x: x*3,result1))
+print(result1)
+print(result2)
+
+numbers = [
+    [10, 15],
+    [20, 25, 30, 35],
+    [40, 45, 50],
+    [55]
+]
+from itertools import chain
+result = list(map(lambda i : list(map(lambda x : x**2,
+                                      filter(lambda x : x %2 == 0 , i))),
+         numbers))
+result = list(chain.from_iterable(result))
+print(result)
+
+students = [
+    {"name": "Shradha", "marks": [75, 85, 90]},
+    {"name": "Kapil", "marks": [40, 55, 60]},
+    {"name": "Siya", "marks": [80, 95, 70]},
+    {"name": "Jiya", "marks": [30, 45, 50]}
+]
+
+result = list(map(lambda i: i['name'],
+         filter(lambda i :all(x >= 60 for x in i['marks'])
+             ,students)))
+                  
+print(result)
+
+employees = [
+    {"name": "Shradha", "skills": ["Python", "SQL"]},
+    {"name": "Kapil", "skills": ["Java", "HTML"]},
+    {"name": "Siya", "skills": ["Python", "JavaScript"]},
+    {"name": "Jiya", "skills": ["HTML", "CSS"]}
+]
+
+result = list(map(lambda i : i['name'],filter(lambda i : any(x in ( 'Python','SQL') 
+                        for x in i['skills']),employees)))
+print(result)
+employees = [
+    {"name": "Shradha", "salary": 35000, "experience": 2},
+    {"name": "Kapil", "salary": 45000, "experience": 5},
+    {"name": "Siya", "salary": 55000, "experience": 4},
+    {"name": "Jiya", "salary": 40000, "experience": 1},
+    {"name": "Rahul", "salary": 60000, "experience": 7}
+]
+# filter(), map() aur reduce() ka use karke:
+# 1. Sirf un employees ko select karo jinka experience 3 years ya usse zyada hai.
+# 2. Unki salaries par 10% increment apply karo.
+# 3. reduce() se increment ke baad wali salaries ka total calculate karo.
+
+result = reduce(lambda x, y : x+y, map(lambda i : i['salary'] * 1.10 
+        , filter(lambda i : i['experience'] >= 3 , employees)))
+print(result)
+
+a = 5
+def temp():
+    a = 3
+    a += 1
+    print(a)
+
+temp()
+print(a)
+
+a = 5
+def temp():
+    global a 
+    a = 3
+    a += 1
+    print(a)
+
+temp()
+print(a)
+
+a = 5
+def temp():
+    global a
+    a += 1
+    print(a)
+
+temp()
+print(a)
+
+a = [1,2,3,45]
+print(max(a))
+b = [2,3,5,6,6]
+print(max(b))
+# def max():
+#     print('a')
+# print(max(a)) 
+
+b = [2,3,5,6,6]
+print(max(b))
+# def outer():
+#     def inner():
+#         print('hello')
+#     inner()
+#     print('shradha')
+# outer()
+# print('how are you')
+
+def outer():
+    def inner():
+        print(a)
+        print('hello')
+    inner()
+    print('shradha')
+outer()
+print('how are you')
+
+print('*'*80)
+
+def outer():
+    print('hello')
+    def inner():
+        print('shradha')
+    inner()
+    print('*')
+    def inner1():
+        print('kapil')
+    inner1()
+    print('**')
+    def inner2():
+        print('hande')
+    inner2()
+    print('hii')
+outer()
+print('bea')
+
+def outer():
+    a = 2
+    def inner():
+        nonlocal a
+        a += 2
+        print('inner',a)
+    inner()
+    print("outer",a)
+outer()
+print('hello')
+
+# umhe ek Employee model banana hai.
+
+# Requirements:
+# 1. name should be str.
+# 2. age should be int.
+# 3. salary should be float.
+# Do tests karo:
+# - Valid input: name="Ram", age="25", salary="35000"
+# - Invalid input: name="Ram", age="Twenty", salary="abc"
+from pydantic import ValidationError , Field
+class Employee(BaseModel):
+    name : str
+    age : int
+    salary : float
+
+
+# valid input
+a = Employee(name = 'shradha',age = 26 , salary = 290000.30)
+print(a)
+
+try:
+    print(Employee(name = '27',age = '26',salary = 2000))
+except ValidationError as e:
+    print(e)
+
+try :
+    print(Employee(name = 27,age = 26 ,salary = 2000))
+except ValidationError as e :
+    print(e)
+
+class Employees(BaseModel):
+    name : str = Field(pattern= r'^[A-Za-z]+$')
+    classes : str = Field(pattern = r"^[A-Za-z]+$")
+    age : int = Field(strict = True)
+
+object1 = Employees(name = 'shradha',classes = 'AIML',age = 27)
+print(object1)
