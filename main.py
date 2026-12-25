@@ -1026,3 +1026,8 @@ class Employees(BaseModel):
 
 object1 = Employees(name = 'shradha',classes = 'AIML',age = 27)
 print(object1)
+
+try:
+    print(Employees(name = '24',classes = '30',age = 27.9))
+except ValidationError as e:
+    print(e)
